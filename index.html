@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaziri Legal | Attorney at Law</title>
+  <meta name="description" content="Alireza Vaziri — Attorney at Law practicing Real Estate, Civil Rights, and Business Law in Salt Lake City, UT. Licensed in New York, Utah, and New Jersey." />
+  <link rel="canonical" href="https://vaziri-legal.com" />
+ 
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Mulish:wght@300;400;500&display=swap" rel="stylesheet" />
+ 
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --ink:       #0f0f0f;
+      --ink-soft:  #444444;
+      --ink-mute:  #888888;
+      --paper:     #f5f2ed;
+      --cream:     #ede9e2;
+      --gold:      #b89a5a;
+      --gold-lt:   #d4b878;
+      --white:     #ffffff;
+      --section-pad: clamp(80px, 10vw, 140px);
+    }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      font-family: 'Mulish', sans-serif;
+      font-weight: 300;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+ 
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+ 
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px clamp(24px, 6vw, 80px);
+      background: transparent;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(245, 242, 237, 0.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+ 
+    /* ── HERO ── */
+    #hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      background: var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(60px, 8vw, 120px) clamp(32px, 5vw, 80px);
+      position: relative;
+    }
+    .hero-left::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(135deg, rgba(184,154,90,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--white);
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--gold-lt);
+      display: block;
+    }
+    .hero-tagline {
+      margin-top: 28px;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.55);
+      max-width: 360px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-cta {
+      margin-top: 48px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+    .btn-primary {
+      display: inline-block;
+      padding: 14px 36px;
+      background: var(--gold);
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-lt); transform: translateY(-1px); }
+ 
+    .hero-right {
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Decorative vertical rule / abstract element */
+    .hero-ornament {
+      width: 1px;
+      height: 60%;
+      background: linear-gradient(to bottom, transparent, var(--gold) 30%, var(--gold) 70%, transparent);
+      position: absolute;
+      left: 50%;
+    }
+    .hero-seal {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 10rem;
+      font-weight: 300;
+      color: rgba(184,154,90,0.12);
+      line-height: 1;
+      user-select: none;
+      letter-spacing: -0.05em;
+      text-align: center;
+      padding: 20px;
+    }
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.2s forwards;
+    }
+    .hero-scroll-hint span {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+ 
+    /* ── ABOUT ── */
+    #about {
+      padding: var(--section-pad) clamp(24px, 8vw, 120px);
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding-top: 8px;
+    }
+    .about-body h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 32px;
+    }
+    .about-body h2 em { font-style: italic; color: var(--ink-soft); }
+    .about-body p {
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: var(--ink-soft);
+      margin-bottom: 20px;
+    }
+    .about-body p:last-child { margin-bottom: 0; }
+ 
+    /* ── PRACTICE AREAS ── */
+    #practice {
+      background: var(--ink);
+      padding: var(--section-pad) clamp(24px, 8vw, 120px);
+    }
+    .practice-header {
+      max-width: 1200px;
+      margin: 0 auto 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+    }
+    .practice-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.2;
+    }
+    .practice-header h2 em { font-style: italic; color: var(--gold-lt); }
+    .practice-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2px;
+    }
+    .practice-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(184,154,90,0.15);
+      padding: 44px 36px;
+      transition: background 0.3s, border-color 0.3s;
+      cursor: default;
+    }
+    .practice-card:hover {
+      background: rgba(184,154,90,0.07);
+      border-color: rgba(184,154,90,0.4);
+    }
+    .card-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 300;
+      color: rgba(184,154,90,0.35);
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+    .card-desc {
+      font-size: 0.82rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.45);
+    }
+ 
+    /* ── WHY ── */
+    #why {
+      padding: var(--section-pad) clamp(24px, 8vw, 120px);
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    #why h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 40px;
+    }
+    #why h2 em { font-style: italic; color: var(--gold); }
+    .why-list { list-style: none; display: flex; flex-direction: column; gap: 28px; }
+    .why-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .why-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .why-icon {
+      width: 2px;
+      height: 44px;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .why-text strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .why-text p { font-size: 0.85rem; line-height: 1.7; color: var(--ink-soft); }
+    .why-aside {
+      background: var(--cream);
+      padding: 48px 36px;
+      border-left: 3px solid var(--gold);
+    }
+    .why-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+    .why-quote-attr {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+ 
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--cream);
+      padding: var(--section-pad) clamp(24px, 8vw, 120px);
+    }
+    .contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .contact-left h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .contact-left p { font-size: 0.9rem; line-height: 1.8; color: var(--ink-soft); margin-bottom: 40px; }
+    .contact-details { display: flex; flex-direction: column; gap: 20px; }
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .contact-item .label {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .contact-item .value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+    .contact-item .value a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(184,154,90,0.3); transition: border-color 0.2s; }
+    .contact-item .value a:hover { border-color: var(--gold); }
+ 
+    /* Contact Form */
+    .contact-form { display: flex; flex-direction: column; gap: 20px; }
+    .form-field { display: flex; flex-direction: column; gap: 8px; }
+    .form-field label {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .form-field input,
+    .form-field textarea,
+    .form-field select {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.12);
+      padding: 14px 16px;
+      font-family: 'Mulish', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+    .form-field input:focus,
+    .form-field textarea:focus,
+    .form-field select:focus { border-color: var(--gold); }
+    .form-field textarea { resize: vertical; min-height: 120px; }
+    .form-disclaimer {
+      font-size: 0.75rem;
+      color: var(--ink-mute);
+      line-height: 1.6;
+    }
+    .btn-submit {
+      background: var(--ink);
+      color: var(--white);
+      border: none;
+      padding: 16px 40px;
+      font-family: 'Mulish', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+      align-self: flex-start;
+    }
+    .btn-submit:hover { background: var(--gold); color: var(--ink); transform: translateY(-1px); }
+ 
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      padding: 40px clamp(24px, 8vw, 120px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.05em;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.35);
+      text-align: center;
+    }
+    .footer-bar {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.1em;
+    }
+ 
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.15); }
+    }
+ 
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+ 
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      #hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { display: none; }
+      .hero-left { padding: 120px 28px 80px; }
+      #about { grid-template-columns: 1fr; gap: 20px; }
+      .section-label { padding-top: 0; }
+      #why { grid-template-columns: 1fr; gap: 40px; }
+      .why-aside { display: none; }
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+      .practice-header { flex-direction: column; align-items: flex-start; }
+      nav { padding: 20px 24px; }
+      .nav-links { gap: 24px; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+ 
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Vaziri<span>.</span>Legal</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#practice">Practice Areas</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+ 
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Private Legal Practice · Est. 2018</p>
+      <h1 class="hero-name">
+        Alireza<br>
+        <em>Vaziri</em>
+      </h1>
+      <p class="hero-tagline">
+        Real estate, civil rights, and business law — strategic counsel grounded in practical solutions that protect your long-term interests.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-primary">Schedule a Consultation</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-right-inner">
+        <div class="hero-ornament"></div>
+        <div class="hero-seal">AV</div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint" style="position:absolute;bottom:32px;left:25%;">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+ 
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label reveal">About</div>
+    <div class="about-body reveal">
+      <h2>Counsel you can <em>trust</em>,<br>results that matter.</h2>
+      <p>
+        Alireza Vaziri is an attorney based in Salt Lake City, Utah, with a practice focused on real estate, civil rights, and business matters. Since 2018, he has represented individuals, small businesses, and developers in complex legal issues ranging from property disputes to constitutional claims.
+      </p>
+      <p>
+        His approach is strategic, direct, and grounded in practical solutions that protect clients' long-term interests. Mr. Vaziri is licensed to practice in New York and Utah, with an inactive bar admission in New Jersey.
+      </p>
+      <p>
+        Vaziri Legal represents clients on an hourly and project basis, with a focus on clear communication, efficient strategy, and practical outcomes. Whether you are navigating a real estate transaction, facing a dispute, or building something new — you work directly with Mr. Vaziri, not a paralegal or associate.
+      </p>
+    </div>
+  </section>
+ 
+  <!-- PRACTICE AREAS -->
+  <section id="practice">
+    <div class="practice-header">
+      <div class="section-label" style="color:rgba(184,154,90,0.6);">Practice Areas</div>
+      <h2 class="reveal">Areas of <em>Expertise</em></h2>
+    </div>
+    <div class="practice-grid">
+      <div class="practice-card reveal">
+        <div class="card-num">01</div>
+        <div class="card-title">Real Estate Law</div>
+        <p class="card-desc">Representing buyers, sellers, developers, and investors in transactions, title disputes, and complex property matters.</p>
+      </div>
+      <div class="practice-card reveal">
+        <div class="card-num">02</div>
+        <div class="card-title">Foreclosure Defense</div>
+        <p class="card-desc">Protecting homeowners and property owners from unlawful foreclosure proceedings and lender overreach.</p>
+      </div>
+      <div class="practice-card reveal">
+        <div class="card-num">03</div>
+        <div class="card-title">Landlord–Tenant Disputes</div>
+        <p class="card-desc">Counsel for landlords and tenants navigating lease disputes, evictions, habitability claims, and security deposit issues.</p>
+      </div>
+      <div class="practice-card reveal">
+        <div class="card-num">04</div>
+        <div class="card-title">Nonprofit Formation &amp; Compliance</div>
+        <p class="card-desc">Guiding nonprofits from formation through ongoing governance, 501(c)(3) applications, and regulatory compliance.</p>
+      </div>
+      <div class="practice-card reveal">
+        <div class="card-num">05</div>
+        <div class="card-title">Animal Law</div>
+        <p class="card-desc">Drafting and enforcing pet protection agreements, resolving ownership disputes, and advocating for animal welfare.</p>
+      </div>
+      <div class="practice-card reveal">
+        <div class="card-num">06</div>
+        <div class="card-title">LGBTQ+ Family Building</div>
+        <p class="card-desc">Legal support for adoption, surrogacy, co-parenting agreements, and family formation for LGBTQ+ individuals and couples.</p>
+      </div>
+      <div class="practice-card reveal">
+        <div class="card-num">07</div>
+        <div class="card-title">Construction Law</div>
+        <p class="card-desc">Representing contractors, developers, and property owners in contract disputes, liens, and construction defect claims.</p>
+      </div>
+      <div class="practice-card reveal">
+        <div class="card-num">08</div>
+        <div class="card-title">Unfair Labor Practices</div>
+        <p class="card-desc">Protecting workers and employers in matters involving wage theft, retaliation, and unfair labor practice charges.</p>
+      </div>
+      <div class="practice-card reveal">
+        <div class="card-num">09</div>
+        <div class="card-title">Employment Discrimination</div>
+        <p class="card-desc">Advocating for employees facing discrimination based on race, gender, religion, disability, or other protected characteristics.</p>
+      </div>
+      <div class="practice-card reveal">
+        <div class="card-num">10</div>
+        <div class="card-title">Unlawful Arrest &amp; Imprisonment</div>
+        <p class="card-desc">Pursuing accountability for false arrest, wrongful detention, and violations of due process rights.</p>
+      </div>
+      <div class="practice-card reveal">
+        <div class="card-num">11</div>
+        <div class="card-title">Civil Rights Litigation</div>
+        <p class="card-desc">Litigating Section 1983 claims against state actors for constitutional violations including excessive force and unlawful searches.</p>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- WHY -->
+  <section id="why" style="padding-top: var(--section-pad); padding-bottom: var(--section-pad); max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr; gap: 80px; align-items: center; padding-left: clamp(24px,8vw,120px); padding-right: clamp(24px,8vw,120px);">
+    <div>
+      <h2 class="reveal">Why clients choose <em>Vaziri Legal</em></h2>
+      <ul class="why-list">
+        <li class="why-item reveal">
+          <div class="why-icon"></div>
+          <div class="why-text">
+            <strong>Direct Access</strong>
+            <p>You work with Alireza directly — not a paralegal or junior associate. Every call, every email, every strategy session.</p>
+          </div>
+        </li>
+        <li class="why-item reveal">
+          <div class="why-icon"></div>
+          <div class="why-text">
+            <strong>Transparent Communication</strong>
+            <p>No legal jargon, no surprises. You'll always know where your matter stands and what the options are.</p>
+          </div>
+        </li>
+        <li class="why-item reveal">
+          <div class="why-icon"></div>
+          <div class="why-text">
+            <strong>Results-Oriented</strong>
+            <p>Every strategy is built around your specific goals — protecting what matters most to you.</p>
+          </div>
+        </li>
+        <li class="why-item reveal">
+          <div class="why-icon"></div>
+          <div class="why-text">
+            <strong>Absolute Discretion</strong>
+            <p>Your privacy is paramount. Sensitive matters are handled with the highest level of confidentiality.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="why-aside reveal">
+      <p class="why-quote">
+        <!-- TODO: Replace with a real quote or remove block -->
+        "My commitment is not just to the law — it's to the people who depend on it."
+      </p>
+      <p class="why-quote-attr">— Alireza Vaziri</p>
+    </div>
+  </section>
+ 
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="contact-left reveal">
+        <div class="section-label" style="margin-bottom:16px;">Contact</div>
+        <h2>Let's discuss<br>your matter.</h2>
+        <p>
+          Initial consultations are confidential. Reach out to schedule a time
+          to speak directly with Mr. Vaziri.
+        </p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <span class="label">Phone</span>
+            <span class="value">Dedicated firm line coming soon</span>
+          </div>
+          <div class="contact-item">
+            <span class="label">Email</span>
+            <span class="value">Firm email coming soon</span>
+          </div>
+          <div class="contact-item">
+            <span class="label">Office</span>
+            <span class="value">1680 S Main St<br>Salt Lake City, UT 84115</span>
+          </div>
+          <div class="contact-item">
+            <span class="label">Hours</span>
+            <span class="value">Monday – Friday, 9:00 AM – 5:00 PM</span>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="reveal">
+        <div class="why-aside" style="border-left: 3px solid var(--gold); background: var(--white); padding: 48px 40px;">
+          <p class="section-label" style="margin-bottom: 24px;">How We Work</p>
+          <p style="font-family:'Cormorant Garamond',serif; font-size:1.45rem; font-weight:300; line-height:1.5; margin-bottom: 28px; color: var(--ink);">
+            Hourly and project-based representation — no hidden fees, no runaround.
+          </p>
+          <p style="font-size:0.88rem; line-height:1.85; color:var(--ink-soft); margin-bottom: 28px;">
+            We represent clients on an hourly and project basis, with a focus on clear communication, efficient strategy, and practical outcomes. Whether you are navigating a real estate transaction, facing a dispute, or building something new, we provide direct, experienced counsel tailored to your situation.
+          </p>
+          <p style="font-size: 0.75rem; color: var(--ink-mute); line-height: 1.6;">
+            Phone and email contact information coming soon. In the meantime, please reach out to schedule a consultation at our Salt Lake City office.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Vaziri<span>.</span>Legal</div>
+    <p class="footer-copy">
+      &copy; <span id="yr"></span> Alireza Vaziri, Attorney at Law.<br>
+      Licensed in New York &amp; Utah. Attorney advertising.
+    </p>
+    <p class="footer-bar">vaziri-legal.com</p>
+  </footer>
+ 
+  <script>
+    // Dynamic year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+ 
+    // Sticky nav
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+ 
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Stagger siblings in the same parent
+          const siblings = [...entry.target.parentElement.querySelectorAll('.reveal')];
+          const idx = siblings.indexOf(entry.target);
+          entry.target.style.transitionDelay = `${idx * 0.1}s`;
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+ 
+</body>
+</html>
